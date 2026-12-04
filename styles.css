@@ -13,6 +13,8 @@
   --line: rgba(201, 204, 211, .18);
   --portrait: 14rem;      /* photo size */
   --section-y: 5rem;      /* vertical space between sections */
+  --field-pad-y: 1rem;    /* form fields: space above/below typed text */
+  --field-pad-x: 1.25rem; /* form fields: space between border and typed text */
 }
 
 html { scroll-behavior: smooth; }
@@ -96,8 +98,18 @@ a.card:hover, .project:hover { border-color: var(--burgundy-bright); }
 /* ---------- Contact ---------- */
 label { display: block; margin: 1.25rem 0 .4rem; color: var(--silver-light); font-weight: 500; }
 label:first-child { margin-top: 0; }
-input, textarea { width: 100%; box-sizing: border-box; padding: .8rem 1rem; background: #000; color: var(--silver-light); border: 1px solid var(--line); border-radius: 8px; font: inherit; }
-input:focus, textarea:focus { border-color: var(--burgundy-bright); outline: none; box-shadow: 0 0 0 3px rgba(176, 42, 71, .3); }
+input, textarea, select {
+  width: 100%;
+  box-sizing: border-box;
+  padding: var(--field-pad-y) var(--field-pad-x);   /* keeps typed text away from the border */
+  background: #000;
+  color: var(--silver-light);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  font: inherit;
+}
+input::placeholder, textarea::placeholder { color: var(--silver-dim); opacity: .8; }
+input:focus, textarea:focus, select:focus { border-color: var(--burgundy-bright); outline: none; box-shadow: 0 0 0 3px rgba(176, 42, 71, .3); }
 .contact-list { list-style: none; margin: 0; padding: 0; }
 .contact-list li { display: flex; flex-direction: column; padding: .9rem 0; border-bottom: 1px solid var(--line); }
 .contact-list span { color: var(--silver-dim); font-size: .9rem; }
@@ -224,7 +236,13 @@ input:focus, textarea:focus { border-color: var(--burgundy-bright); outline: non
 .home-pathways .card:hover { transform: translateY(-5px); background: linear-gradient(145deg, rgba(122,20,40,.22), rgba(0,0,0,0) 70%); }
 .home-pathways .card:hover::after { transform: translate(3px,-3px); }
 .contact-form { padding: clamp(1.35rem, 3vw, 2.25rem); }
-.contact-form input, .contact-form textarea { padding: .95rem 1.1rem; }
+/* Inner padding for every entry field in the form, so typed text never
+   starts at the border. Adjust --field-pad-x / --field-pad-y in :root. */
+.contact-form input,
+.contact-form textarea,
+.contact-form select {
+  padding: var(--field-pad-y) var(--field-pad-x);
+}
 .contact-form textarea { min-height: 9rem; resize: vertical; }
 .contact-form label { margin-top: 1.4rem; }
 .contact-form label:first-child { margin-top: 0; }
@@ -265,6 +283,7 @@ input:focus, textarea:focus { border-color: var(--burgundy-bright); outline: non
   .menu-btn[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
   .menu-btn[aria-expanded="true"] span:last-child { transform: translateY(-7px) rotate(-45deg); }
   .footer-links { justify-content: center; gap: .7rem 1rem; }
+  :root { --field-pad-x: 1.05rem; --field-pad-y: .9rem; }
 }
 @media (min-width: 641px) {
   .menu-btn { display: none; }
@@ -273,4 +292,13 @@ input:focus, textarea:focus { border-color: var(--burgundy-bright); outline: non
 @media (prefers-reduced-motion: reduce) {
   .hero .portrait { animation: none; }
   .home-pathways .card, .nav-link, .menu-btn span { transition: none; }
+}
+
+/* ---------- Safety net for form padding ----------
+   Applies to any text-type field inside any <form>, even if it has no
+   .contact-form wrapper. Checkboxes, radios and buttons are left alone. */
+form input:not([type="checkbox"]):not([type="radio"]):not([type="submit"]):not([type="button"]):not([type="range"]):not([type="file"]),
+form textarea,
+form select {
+  padding: var(--field-pad-y) var(--field-pad-x);
 }
